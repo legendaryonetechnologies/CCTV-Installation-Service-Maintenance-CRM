@@ -1,0 +1,170 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light Theme — Security Operations Command Centre */
+  --color-primary: #2457D6;
+  --color-primary-hover: #1D47B3;
+  --color-navy: #101C32;
+  --color-steel: #536B89;
+  --color-cyan: #0891B2;
+  --color-cyan-soft: #E0F5FA;
+
+  --bg-main: #F3F6FB;
+  --bg-sidebar: #101C32;
+  --bg-surface: #FFFFFF;
+  --bg-secondary: #EAF0F8;
+  --bg-elevated: #FFFFFF;
+  --bg-highlight: #E9F0FF;
+
+  --text-primary: #142238;
+  --text-secondary: #52647D;
+  --text-muted: #697B92;
+  --border-color: #DCE4EF;
+
+  /* Semantic Colours */
+  --color-success: #15803D;
+  --color-success-soft: #DCFCE7;
+  --color-warning: #B45309;
+  --color-warning-soft: #FEF3C7;
+  --color-critical: #DC2626;
+  --color-critical-soft: #FEE2E2;
+  --color-info: #0369A1;
+  --color-info-soft: #E0F2FE;
+  --color-pending: #7C3AED;
+  --color-pending-soft: #EDE9FE;
+  --color-inactive: #64748B;
+  --color-inactive-soft: #F1F5F9;
+
+  --radius-card: 10px;
+  --radius-input: 6px;
+}
+
+.dark {
+  /* Dark Theme */
+  --color-primary: #7CA5FF;
+  --color-primary-hover: #96B7FF;
+  --color-cyan: #38D9F5;
+  --color-cyan-soft: rgba(56, 217, 245, 0.14);
+
+  --bg-main: #0B1220;
+  --bg-sidebar: #101A2D;
+  --bg-surface: #142136;
+  --bg-secondary: #192840;
+  --bg-elevated: #1C2B43;
+  --bg-highlight: rgba(124, 165, 255, 0.14);
+
+  --text-primary: #F1F5F9;
+  --text-secondary: #A6B6CB;
+  --text-muted: #8C9EB5;
+  --border-color: #2B3B53;
+
+  --color-success: #4ADE80;
+  --color-success-soft: rgba(74, 222, 128, 0.14);
+  --color-warning: #FBBF24;
+  --color-warning-soft: rgba(251, 191, 36, 0.14);
+  --color-critical: #F87171;
+  --color-critical-soft: rgba(248, 113, 113, 0.14);
+  --color-info: #38BDF8;
+  --color-info-soft: rgba(56, 189, 248, 0.14);
+  --color-pending: #A78BFA;
+  --color-pending-soft: rgba(167, 139, 250, 0.14);
+  --color-inactive: #94A3B8;
+  --color-inactive-soft: rgba(148, 163, 184, 0.14);
+}
+
+@layer base {
+  * {
+    border-color: var(--border-color);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--bg-main);
+    color: var(--text-primary);
+    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Manrope', 'IBM Plex Sans', system-ui, sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono-tech {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #142238 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+}
